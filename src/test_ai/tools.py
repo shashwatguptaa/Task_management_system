@@ -39,7 +39,24 @@ def create_todo(title:str,description:str="",priority:str="medium", due_date:str
 
 @tool
 def list_todos():
-    pass
+    """
+    List all todos. Optionally filter by status or priority.
+
+    Args:
+    status: 'pending', 'in_progress', 'done', or 'all'
+    priority: 'low', 'medium', 'high', or 'all'
+    """
+    with LocalSession() as session:
+        query = session.query(Todo)
+        if status and status != "all":
+            query = query.filter(Todo.status == status)
+        if priority and priority != "all":
+            query = query.filter(Todo.priority == priority)
+        todos = query.all()
+        if not todos:
+            return "No todos found."
+        todos = [todo.to_dict() for todo in todos]
+        return todos
 
 @tool
 def delete_todo(id:int):
