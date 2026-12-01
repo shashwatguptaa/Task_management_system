@@ -63,5 +63,33 @@ def delete_todo(id:int):
     pass
 
 @tool
-def update_todo(id:int, title:str="", description:str="", priority:str="", due_date:str=""):
-    pass
+def update_todo(id:int, title:str="", description:str="",status:str="", priority:str="", due_date:str=""):
+    """
+    Update an existing todo by its ID. Only provide the fields you want to change.
+
+    Args:
+        id (int): ID of the todo to update (required)
+        title (str): New title (leave empty to keep current)
+        description (str): New description (leave empty to keep current)
+        status (str): New status - 'pending', 'in_progress', or 'done'
+        priority (str): New priority - 'low', 'medium', or 'high'
+        due_date (str): New due date e.g. '2025-12-25'
+    """
+
+    with LocalSession() as session:
+        todo = session.get(Todo, todo_id)
+        if not todo:
+            return f"Todo with id {todo_id} not found"
+        if title:
+            todo. title = title
+        if description:
+            todo.description = description
+        if status:
+            todo.status = status
+        if priority:
+            todo.priority = priority
+        if due_date:
+            todo.due_date = due_date
+        session.commit()
+        session.refresh(todo)
+        return f"""Todo with id {todo_id} updated successfully. {todo.to_dict()}"""
