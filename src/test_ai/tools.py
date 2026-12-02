@@ -92,4 +92,4 @@ def update_todo(id:int, title:str="", description:str="",status:str="", priority
             todo.due_date = due_date
         session.commit()
         session.refresh(todo)
-        return f"""Todo with id {todo_id} updated successfully. {todo.to_dict()}"""
+        return f"""Todo with id {todo_id} updated successfully."""
